@@ -9,12 +9,11 @@ node_modules/
 /build
 
 # Local environment secrets (NEVER commit)
-.env
-.env.local
-.env*.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env*
+!.env.example
+
+# Large local demo video renders
+docs/demo/*.mp4
 
 # Logs & OS files
 npm-debug.log*
@@ -25,4 +24,3 @@ yarn-error.log*
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
-.env*

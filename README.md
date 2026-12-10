@@ -2,6 +2,11 @@
 
 **TailGuard** is an autonomous, zero-hallucination Solana risk and execution guard agent built for the **CoinGecko API x Solana AI Agents Hackathon**.
 
+- **Live App:** https://tailguard-rho.vercel.app
+- **GitHub Repo:** https://github.com/BGBGBGPHD/tailguard
+- **Solana Blink (BONK Allow Demo):** [Open on dial.to](https://dial.to/?action=solana-action:https%3A%2F%2Ftailguard-rho.vercel.app%2Fapi%2Factions%2Fguard%3Fmint%3DDezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)
+- **Solana Blink (PYUSD Token-2022 Block Demo):** [Open on dial.to](https://dial.to/?action=solana-action:https%3A%2F%2Ftailguard-rho.vercel.app%2Fapi%2Factions%2Fguard%3Fmint%3D2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo)
+
 It closes the loop between **live long-tail market intelligence** (CoinGecko Onchain & Analyst APIs), **direct on-chain verification** (Solana Mainnet JSON-RPC), **programmatically audited AI reasoning** (DeepSeek + Citation/Numeric Verifier), and **actionable Solana execution guardrails** (Jupiter Swap Price-Gap Guard, Solana Actions/Blinks, Wallet Risk Audit, 24/7 Vercel Cron Scout, and a stdio MCP Server for AI trading agents).
 
 ---
@@ -168,11 +173,17 @@ Available MCP tools:
 
 ## Screenshots
 
-> Before submitting to Superteam Earn, capture 2-4 screenshots from your live Vercel deployment and save them under `docs/screenshots/`:
-> 1. `docs/screenshots/01-dossier.png` - `Token Due Diligence` tab showing Safety Score, Grounded AI Memo (`Citation Audit: VERIFIED`), "Why Did It Move?" attribution, and clickable `[S1]`-`[S10]` evidence JSON.
-> 2. `docs/screenshots/02-scout.png` - `Autonomous Scout` tab showing `Passed Policy` vs `Auto-Blocked` Solana pools from CoinGecko Megafilter + RPC.
-> 3. `docs/screenshots/03-swap-guard-block.png` - `Swap Guard & Blink` tab showing Jupiter vs CoinGecko spread comparison and live `BLOCK` verdict on Token-2022 `PYUSD`.
-> 4. `docs/screenshots/04-wallet-audit.png` - `Wallet Risk Audit` tab showing Phantom/Solana wallet holdings valued via CoinGecko with authority alerts.
+### 1. Grounded Token Audit & Due-Diligence Memo ("Why Did It Move?")
+![Token Audit Dossier](docs/screenshots/01-dossier.png)
+
+### 2. Autonomous Pool Scout (CoinGecko Megafilter + Batch Solana RPC)
+![Autonomous Pool Scout](docs/screenshots/02-scout.png)
+
+### 3. Pre-Trade Swap Guard (`BLOCK` on Real Mainnet Token-2022 `PYUSD`)
+![Swap Guard PYUSD Hard Block](docs/screenshots/03-swap-guard-block.png)
+
+### 4. Solana Wallet Risk Check (`toly.sol` 40 SPL & Token-2022 Holdings)
+![Wallet Risk Check](docs/screenshots/04-wallet-audit.png)
 
 ---
 
