@@ -21,6 +21,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .tailguard-scout-log.jsonl
+.vercel
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+.env*
