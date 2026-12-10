@@ -280,10 +280,7 @@ export function SwapGuardTab({
       {/* Guard Form */}
       <section className="overflow-hidden rounded-[6px] border border-rule bg-sheet">
         <div className="border-b border-rule px-5 py-5">
-          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand">
-            {t.guard.eyebrow}
-          </div>
-          <h2 className="mt-1 font-serif text-2xl font-medium tracking-tight text-ink">
+          <h2 className="font-serif text-2xl font-medium tracking-tight text-ink">
             {t.guard.title}
           </h2>
           <p className="mt-1 max-w-[68ch] text-xs leading-relaxed text-ink-secondary sm:text-sm">

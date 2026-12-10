@@ -18,13 +18,6 @@ interface HealthStatus {
   mcpAvailable?: boolean;
 }
 
-const TABS: Array<{ id: ActiveTab; index: string; label: string; subtitle: string }> = [
-  { id: "dossier", index: "01", label: "Token Due Diligence", subtitle: "Grounded Memo & Audit" },
-  { id: "scout", index: "02", label: "Autonomous Scout", subtitle: "Megafilter + RPC Loop" },
-  { id: "guard", index: "03", label: "Swap Guard & Blink", subtitle: "Jupiter vs CoinGecko" },
-  { id: "wallet", index: "04", label: "Wallet Risk Audit", subtitle: "Holdings & Authorities" },
-];
-
 export default function HomePage() {
   return (
     <I18nProvider>
@@ -42,11 +35,11 @@ function TailGuardApp() {
   const [externalGuardMint, setExternalGuardMint] = useState<string | null>(null);
   const [externalWalletAddress, setExternalWalletAddress] = useState<string | null>(null);
 
-  const tabs: Array<{ id: ActiveTab; index: string; label: string; subtitle: string }> = [
-    { id: "dossier", index: "01", label: t.tabs.dossierLabel, subtitle: t.tabs.dossierSubtitle },
-    { id: "scout", index: "02", label: t.tabs.scoutLabel, subtitle: t.tabs.scoutSubtitle },
-    { id: "guard", index: "03", label: t.tabs.guardLabel, subtitle: t.tabs.guardSubtitle },
-    { id: "wallet", index: "04", label: t.tabs.walletLabel, subtitle: t.tabs.walletSubtitle },
+  const tabs: Array<{ id: ActiveTab; label: string }> = [
+    { id: "dossier", label: t.tabs.dossierLabel },
+    { id: "scout", label: t.tabs.scoutLabel },
+    { id: "guard", label: t.tabs.guardLabel },
+    { id: "wallet", label: t.tabs.walletLabel },
   ];
 
   function syncUrl(tab: ActiveTab, mint?: string | null) {
@@ -142,32 +135,14 @@ function TailGuardApp() {
             onClick={() => handleTabChange("dossier")}
             className="flex items-center gap-3 text-left transition-opacity hover:opacity-80"
           >
-            {/* Geometric Architectural Monogram Seal */}
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-ink bg-ink text-canvas">
-              <svg
-                className="h-4.5 w-4.5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M4 5h16M12 5v14M7 11h10" strokeLinecap="square" />
-              </svg>
-            </div>
-            <div>
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-serif text-xl font-medium tracking-tight text-ink">
-                  TailGuard
-                </span>
-                <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted sm:inline">
-                  {t.header.badge}
-                </span>
-              </div>
-              <p className="text-[11px] text-ink-muted">
-                {t.header.brandSubtitle}
-              </p>
-            </div>
+            <img
+              src="/tailguard-logo.png"
+              alt="TailGuard"
+              className="h-9 w-9 shrink-0 rounded-[7px] border border-rule-strong object-cover"
+            />
+            <span className="font-serif text-xl font-medium tracking-tight text-ink">
+              TailGuard
+            </span>
           </button>
 
           {/* Right: Inline Live Telemetry + Paper/Ink Theme Toggle */}
@@ -257,27 +232,15 @@ function TailGuardApp() {
                   type="button"
                   onClick={() => handleTabChange(tab.id)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group relative flex items-start gap-2.5 px-4 py-3 text-left transition-colors ${
+                  className={`group relative flex items-center justify-center px-4 py-3 text-center transition-colors sm:justify-start sm:text-left ${
                     isActive
                       ? "bg-sheet text-ink"
                       : "text-ink-secondary hover:bg-sheet/60 hover:text-ink"
                   }`}
                 >
-                  <span
-                    className={`mt-0.5 font-mono text-[10px] font-semibold ${
-                      isActive ? "text-brand" : "text-ink-muted"
-                    }`}
-                  >
-                    {tab.index}
+                  <span className="truncate text-xs font-semibold sm:text-[13px]">
+                    {tab.label}
                   </span>
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold sm:text-[13px]">
-                      {tab.label}
-                    </div>
-                    <div className="truncate font-mono text-[10px] text-ink-muted">
-                      {tab.subtitle}
-                    </div>
-                  </div>
                   {isActive && (
                     <span
                       aria-hidden="true"
@@ -357,9 +320,6 @@ function TailGuardApp() {
             </a>{" "}
             • {t.footer.onchainVerification} • {t.footer.swapRouting}
           </p>
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
-            {t.footer.colophon}
-          </span>
         </div>
       </footer>
     </div>

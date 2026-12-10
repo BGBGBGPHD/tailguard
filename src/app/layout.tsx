@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TailGuard — Autonomous Solana Trade & Token Guard Agent",
+  title: "TailGuard | Solana Token & Swap Guard",
   description:
     "Citation-verified Solana token due diligence, autonomous CoinGecko Megafilter pool scout, Jupiter pre-trade swap guardrail, Solana Blink, and wallet risk audit.",
 };

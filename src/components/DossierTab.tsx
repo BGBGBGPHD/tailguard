@@ -463,9 +463,6 @@ export function DossierTab({
       {!isCompactConsole && (
         <section className="grid gap-8 border-b border-rule pb-8 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
-              {t.dossier.heroEyebrow}
-            </div>
             <h1 className="font-serif text-[clamp(2.25rem,4.4vw,3.65rem)] font-medium leading-[1.06] tracking-[-0.025em] text-ink">
               {t.dossier.heroTitleMain}{" "}
               <span className="italic">{t.dossier.heroTitleEmphasis}</span>
