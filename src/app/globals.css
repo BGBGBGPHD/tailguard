@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg-canvas: #f6f3ec;
+  --bg-sheet: #fbf9f4;
+  --bg-well: #efeae0;
+  --bg-well-hover: #e6dfd2;
+  --ink-primary: #171513;
+  --ink-secondary: #4d463e;
+  --ink-muted: #746c61;
+  --border-rule: #ddd6c7;
+  --border-strong: #b9b09f;
+  --accent-brand: #c84b24;
+  --accent-brand-hover: #ad3d1a;
+  --accent-brand-soft: #f8e8e2;
+  --status-safe: #146346;
+  --status-safe-soft: #e3f1eb;
+  --status-safe-border: #9bcbb7;
+  --status-warn: #9a5a08;
+  --status-warn-soft: #f8eedc;
+  --status-warn-border: #dfc18c;
+  --status-danger: #b4232c;
+  --status-danger-soft: #fae6e7;
+  --status-danger-border: #e3a8ac;
+  --status-info: #23527c;
+  --status-info-soft: #e6eff6;
+  --status-info-border: #a9c5dc;
+  --shadow-dropdown: 0 18px 40px -14px rgba(23, 21, 19, 0.16), 0 2px 6px -1px rgba(23, 21, 19, 0.08);
+}
+
+html[data-theme="ink"] {
+  color-scheme: dark;
+  --bg-canvas: #141311;
+  --bg-sheet: #1c1a17;
+  --bg-well: #25221e;
+  --bg-well-hover: #2f2b26;
+  --ink-primary: #f3efe6;
+  --ink-secondary: #c4bcb0;
+  --ink-muted: #968e82;
+  --border-rule: #312d27;
+  --border-strong: #4a443b;
+  --accent-brand: #e26a44;
+  --accent-brand-hover: #f07b55;
+  --accent-brand-soft: #341d16;
+  --status-safe: #4ec293;
+  --status-safe-soft: #142a21;
+  --status-safe-border: #255943;
+  --status-warn: #e3a84a;
+  --status-warn-soft: #2d2211;
+  --status-warn-border: #664a1c;
+  --status-danger: #eb6c74;
+  --status-danger-soft: #32181a;
+  --status-danger-border: #6f2b30;
+  --status-info: #76b0e0;
+  --status-info-soft: #162432;
+  --status-info-border: #2c4e6b;
+  --shadow-dropdown: 0 22px 48px -12px rgba(0, 0, 0, 0.65), 0 2px 8px -1px rgba(0, 0, 0, 0.4);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-sheet: var(--bg-sheet);
+  --color-well: var(--bg-well);
+  --color-well-hover: var(--bg-well-hover);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--border-rule);
+  --color-rule-strong: var(--border-strong);
+  --color-brand: var(--accent-brand);
+  --color-brand-hover: var(--accent-brand-hover);
+  --color-brand-soft: var(--accent-brand-soft);
+  --color-safe: var(--status-safe);
+  --color-safe-soft: var(--status-safe-soft);
+  --color-safe-border: var(--status-safe-border);
+  --color-warn: var(--status-warn);
+  --color-warn-soft: var(--status-warn-soft);
+  --color-warn-border: var(--status-warn-border);
+  --color-danger: var(--status-danger);
+  --color-danger-soft: var(--status-danger-soft);
+  --color-danger-border: var(--status-danger-border);
+  --color-info: var(--status-info);
+  --color-info-soft: var(--status-info-soft);
+  --color-info-border: var(--status-info-border);
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-kerning: normal;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+.dropdown-surface {
+  box-shadow: var(--shadow-dropdown);
+}
+
+@keyframes dossier-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dossier-enter {
+  animation: dossier-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes citation-flash {
+  0% {
+    background-color: var(--accent-brand-soft);
+    border-color: var(--accent-brand);
+  }
+  100% {
+    background-color: var(--bg-sheet);
+    border-color: var(--border-rule);
+  }
+}
+
+.animate-citation-flash {
+  animation: citation-flash 1500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
